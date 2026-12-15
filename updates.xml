@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<updates>
+    <update>
+        <name>Task - Buchs Maintenance</name>
+        <description>Update notifications for Joomla core and extensions. Never installs anything by itself.</description>
+        <element>buchsmaintenance</element>
+        <type>plugin</type>
+        <folder>task</folder>
+        <client>site</client>
+        <version>0.1.0</version>
+        <infourl title="Buchs Maintenance">https://github.com/Buchs-Dev/buchs-joomla-maintenance/releases</infourl>
+        <downloads>
+            <downloadurl type="full" format="zip">https://github.com/Buchs-Dev/buchs-joomla-maintenance/releases/download/v0.1.0/plg_task_buchsmaintenance.zip</downloadurl>
+        </downloads>
+        <sha256>PENDING_FIRST_RELEASE</sha256>
+        <tags>
+            <tag>stable</tag>
+        </tags>
+        <targetplatform name="joomla" version="6\.([2-9]|[1-9][0-9])" />
+        <php_minimum>8.3</php_minimum>
+    </update>
+</updates>

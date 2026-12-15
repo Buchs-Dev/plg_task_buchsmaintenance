@@ -1,0 +1,1 @@
+-- 0.1.0: initial schema (see install.postgresql.utf8.sql). Recorded so later versions can ship migrations.

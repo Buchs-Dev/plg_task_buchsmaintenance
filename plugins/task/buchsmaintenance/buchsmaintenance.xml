@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="task" method="upgrade">
+	<name>plg_task_buchsmaintenance</name>
+	<author>Buchs</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) Buchs</copyright>
+	<license>GNU General Public License version 2 or later</license>
+	<version>0.1.0</version>
+	<description>PLG_TASK_BUCHSMAINTENANCE_XML_DESCRIPTION</description>
+	<namespace path="src">Buchs\Plugin\Task\Buchsmaintenance</namespace>
+	<scriptfile>script.php</scriptfile>
+	<files>
+		<folder>forms</folder>
+		<folder>language</folder>
+		<folder plugin="buchsmaintenance">services</folder>
+		<folder>sql</folder>
+		<folder>src</folder>
+	</files>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+			<file driver="postgresql" charset="utf8">sql/install.postgresql.utf8.sql</file>
+		</sql>
+	</install>
+	<update>
+		<schemas>
+			<schemapath type="mysql">sql/updates/mysql</schemapath>
+			<schemapath type="postgresql">sql/updates/postgresql</schemapath>
+		</schemas>
+	</update>
+	<updateservers>
+		<server type="extension" name="Buchs Maintenance">https://raw.githubusercontent.com/Buchs-Dev/buchs-joomla-maintenance/main/updates.xml</server>
+	</updateservers>
+</extension>

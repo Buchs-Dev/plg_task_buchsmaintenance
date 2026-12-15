@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fields name="params">
+		<fieldset name="task_params">
+			<field
+				name="recipients"
+				type="textarea"
+				label="PLG_TASK_BUCHSMAINTENANCE_RECIPIENTS_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_RECIPIENTS_DESC"
+				rows="3"
+				required="true"
+				filter="string"
+			/>
+			<field
+				name="site_url"
+				type="url"
+				label="PLG_TASK_BUCHSMAINTENANCE_SITE_URL_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_SITE_URL_DESC"
+				hint="https://www.example.dk"
+				required="true"
+				validate="url"
+				scheme="https,http"
+				filter="url"
+			/>
+			<field
+				name="monitor_core"
+				type="radio"
+				label="PLG_TASK_BUCHSMAINTENANCE_MONITOR_CORE_LBL"
+				layout="joomla.form.field.radio.switcher"
+				default="1"
+				filter="integer"
+				>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="monitor_extensions"
+				type="radio"
+				label="PLG_TASK_BUCHSMAINTENANCE_MONITOR_EXTENSIONS_LBL"
+				layout="joomla.form.field.radio.switcher"
+				default="1"
+				filter="integer"
+				>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="digest_enabled"
+				type="radio"
+				label="PLG_TASK_BUCHSMAINTENANCE_DIGEST_ENABLED_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_DIGEST_ENABLED_DESC"
+				layout="joomla.form.field.radio.switcher"
+				default="1"
+				filter="integer"
+				>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="digest_interval_days"
+				type="number"
+				label="PLG_TASK_BUCHSMAINTENANCE_DIGEST_INTERVAL_LBL"
+				default="7"
+				min="1"
+				max="31"
+				filter="integer"
+				showon="digest_enabled:1"
+			/>
+			<field
+				name="unknown_immediate"
+				type="radio"
+				label="PLG_TASK_BUCHSMAINTENANCE_UNKNOWN_IMMEDIATE_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_UNKNOWN_IMMEDIATE_DESC"
+				layout="joomla.form.field.radio.switcher"
+				default="0"
+				filter="integer"
+				>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+			<field
+				name="exclusions"
+				type="textarea"
+				label="PLG_TASK_BUCHSMAINTENANCE_EXCLUSIONS_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_EXCLUSIONS_DESC"
+				hint="plugin|example|system|0"
+				rows="3"
+				filter="string"
+			/>
+			<field
+				name="failure_threshold"
+				type="number"
+				label="PLG_TASK_BUCHSMAINTENANCE_FAILURE_THRESHOLD_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_FAILURE_THRESHOLD_DESC"
+				default="3"
+				min="1"
+				max="50"
+				filter="integer"
+			/>
+			<field
+				name="retention_days"
+				type="number"
+				label="PLG_TASK_BUCHSMAINTENANCE_RETENTION_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_RETENTION_DESC"
+				default="90"
+				min="7"
+				max="3650"
+				filter="integer"
+			/>
+			<field
+				name="language_override"
+				type="language"
+				label="PLG_TASK_BUCHSMAINTENANCE_LANGUAGE_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_LANGUAGE_DESC"
+				default=""
+				client="administrator"
+				>
+				<option value="">PLG_TASK_BUCHSMAINTENANCE_LANGUAGE_DEFAULT</option>
+			</field>
+			<field
+				name="use_login_url_event"
+				type="radio"
+				label="PLG_TASK_BUCHSMAINTENANCE_LOGIN_URL_EVENT_LBL"
+				description="PLG_TASK_BUCHSMAINTENANCE_LOGIN_URL_EVENT_DESC"
+				layout="joomla.form.field.radio.switcher"
+				default="0"
+				filter="integer"
+				>
+				<option value="0">JNO</option>
+				<option value="1">JYES</option>
+			</field>
+		</fieldset>
+	</fields>
+</form>
