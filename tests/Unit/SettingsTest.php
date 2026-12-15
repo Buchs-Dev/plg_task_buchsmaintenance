@@ -40,7 +40,7 @@ final class SettingsTest extends TestCase
 
     public function testNormalisesSiteUrl(): void
     {
-        self::assertSame('https://www.buchs.dk', Settings::normaliseSiteUrl('https://www.buchs.dk/'));
+        self::assertSame('https://buchs.dk', Settings::normaliseSiteUrl('https://buchs.dk/'));
         self::assertSame('https://buchs.dk/sub', Settings::normaliseSiteUrl('https://buchs.dk/sub/administrator/index.php'));
         self::assertSame('http://localhost:8080', Settings::normaliseSiteUrl('http://localhost:8080/administrator'));
         self::assertSame('', Settings::normaliseSiteUrl('javascript:alert(1)'));

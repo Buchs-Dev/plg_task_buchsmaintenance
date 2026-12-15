@@ -40,7 +40,7 @@ System → Manage → Scheduled Tasks → New:
   | Field | Value |
   |---|---|
   | Recipients | One or more maintenance addresses (required) |
-  | Site URL | e.g. `https://www.buchs.dk` (required; the CLI scheduler cannot work it out) |
+  | Site URL | e.g. `https://buchs.dk` (required; links in emails are never taken from the incoming request) |
   | Monitor core / extensions | Yes / Yes |
   | Send digest | Yes, every 7 days |
   | Alert unknown severity immediately | No. Unknown updates go in the digest; they are never reported as safe |

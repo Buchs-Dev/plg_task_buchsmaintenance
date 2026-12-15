@@ -11,12 +11,12 @@ final class LinkBuilderTest extends TestCase
 {
     public function testBuildsNativeAdministratorRoutes(): void
     {
-        $links = LinkBuilder::forSite('https://www.buchs.dk/');
+        $links = LinkBuilder::forSite('https://buchs.dk/');
 
-        self::assertSame('https://www.buchs.dk/administrator/index.php?option=com_joomlaupdate', $links->core());
-        self::assertSame('https://www.buchs.dk/administrator/index.php?option=com_installer&view=update', $links->allExtensionUpdates());
+        self::assertSame('https://buchs.dk/administrator/index.php?option=com_joomlaupdate', $links->core());
+        self::assertSame('https://buchs.dk/administrator/index.php?option=com_installer&view=update', $links->allExtensionUpdates());
         self::assertSame(
-            'https://www.buchs.dk/administrator/index.php?option=com_installer&view=update&filter%5Bsearch%5D=eid%3A42',
+            'https://buchs.dk/administrator/index.php?option=com_installer&view=update&filter%5Bsearch%5D=eid%3A42',
             $links->extension(42)
         );
     }

@@ -16,7 +16,7 @@
 				type="url"
 				label="PLG_TASK_BUCHSMAINTENANCE_SITE_URL_LBL"
 				description="PLG_TASK_BUCHSMAINTENANCE_SITE_URL_DESC"
-				hint="https://www.example.dk"
+				hint="https://example.dk"
 				required="true"
 				validate="url"
 				scheme="https,http"
