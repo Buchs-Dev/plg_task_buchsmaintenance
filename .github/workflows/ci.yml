@@ -36,7 +36,8 @@ jobs:
         run: php packaging/build.php
 
       - name: Validate update XML
-        run: php -r 'exit(simplexml_load_file("updates.xml") === false ? 1 : 0);'
+        run: |
+          php -r 'exit(simplexml_load_file("updates.xml") === false ? 1 : 0);'
 
       - uses: actions/upload-artifact@v4
         if: matrix.php == '8.3'
