@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.1
+
+- Fix: installation failed with a PHP fatal error ("define the same property ($minimumPhp)") because
+  script.php redeclared properties of Joomla's InstallerScriptTrait. Minimum versions are now set in
+  the constructor.
+- Add a regression test that loads script.php against the Joomla 6.2.2 installer trait.
+
+## 0.1.0 (not installable, superseded by 0.1.1)
 
 First Phase 1 implementation.
 
