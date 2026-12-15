@@ -7,12 +7,12 @@
         <type>plugin</type>
         <folder>task</folder>
         <client>site</client>
-        <version>0.1.1</version>
+        <version>0.1.2</version>
         <infourl title="Buchs Maintenance">https://github.com/Buchs-Dev/plg_task_buchsmaintenance/releases</infourl>
         <downloads>
-            <downloadurl type="full" format="zip">https://github.com/Buchs-Dev/plg_task_buchsmaintenance/releases/download/v0.1.1/plg_task_buchsmaintenance.zip</downloadurl>
+            <downloadurl type="full" format="zip">https://github.com/Buchs-Dev/plg_task_buchsmaintenance/releases/download/v0.1.2/plg_task_buchsmaintenance.zip</downloadurl>
         </downloads>
-        <sha256>c097c239d0cba0863ffb395e3fbff39c3d519b4fe2eb76436b074c0bf1eefe24</sha256>
+        <sha256>a232e4482999b9b56b6f4fc8e5294a28d59b1f92ad4f9105fe1021b55aa70b45</sha256>
         <tags>
             <tag>stable</tag>
         </tags>
