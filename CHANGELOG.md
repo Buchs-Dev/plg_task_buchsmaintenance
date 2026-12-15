@@ -4,6 +4,8 @@
 
 - The run log is now also returned as task output, so it appears in the "Run Task" dialog and in
   Joomla's scheduler notification emails ({TASK_OUTPUT}). No need to open log files on the server.
+- Security: task output lines are HTML-escaped, and scrubText() now decodes entities before stripping
+  tags, so vendor-supplied text cannot inject markup into the admin or notification mails.
 
 ## 0.1.1
 

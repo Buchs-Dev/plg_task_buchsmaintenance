@@ -140,7 +140,9 @@ final class Buchsmaintenance extends CMSPlugin implements SubscriberInterface
     {
         $this->logTask($message, $priority);
 
-        $line = strtoupper($priority) . ': ' . $message;
+        // Joomla renders task output as HTML (Run Task dialog, notification mails) and lines can contain
+        // vendor-supplied values (names, versions), so escape every line.
+        $line = htmlspecialchars(strtoupper($priority) . ': ' . $message, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
 
         $this->snapshot['output']      = ltrim(($this->snapshot['output'] ?? '') . "\n" . $line);
         $this->snapshot['output_body'] = $this->snapshot['output'];

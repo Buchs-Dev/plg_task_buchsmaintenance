@@ -68,7 +68,8 @@ final class UrlSanitizer
      */
     public static function scrubText(string $text, int $maxLength = 300): string
     {
-        $text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        // Decode first, then strip: stripping before decoding would turn "&lt;script&gt;" back into markup.
+        $text = strip_tags(html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         $text = preg_replace('#\b[a-z][a-z0-9+.\-]*://\S+#i', '[URL]', $text) ?? '';
         $text = trim(preg_replace('/\s+/u', ' ', $text) ?? '');
 

@@ -32,6 +32,14 @@ final class UrlSanitizerTest extends TestCase
         self::assertSame('Could not open update site #4 "Vendor", URL: [URL]', $text);
     }
 
+    public function testScrubTextDoesNotResurrectEncodedMarkup(): void
+    {
+        $text = UrlSanitizer::scrubText('Vendor &lt;script&gt;alert(1)&lt;/script&gt; &amp;lt;img src=x onerror=alert(1)&amp;gt;');
+
+        self::assertStringNotContainsString('<script', $text);
+        self::assertStringNotContainsString('<img', $text);
+    }
+
     public function testScrubTextTruncates(): void
     {
         self::assertSame(20, mb_strlen(UrlSanitizer::scrubText(str_repeat('x', 100), 20)));
