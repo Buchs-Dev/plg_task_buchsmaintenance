@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- The run log is now also returned as task output, so it appears in the "Run Task" dialog and in
+  Joomla's scheduler notification emails ({TASK_OUTPUT}). No need to open log files on the server.
+
 ## 0.1.1
 
 - Fix: installation failed with a PHP fatal error ("define the same property ($minimumPhp)") because

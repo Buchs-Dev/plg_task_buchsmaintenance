@@ -28,6 +28,16 @@ Each scan runs these steps in order:
 
 Nothing is ever installed.
 
+## Seeing the result of a run
+
+The plugin returns its log lines as the task output. You can read them in three places:
+
+- the **Run Task** dialog in System → Scheduled Tasks;
+- Joomla's scheduler notification emails. Open the task → **Notifications**: *Task Failure* (keep
+  on) and, during the pilot, *Task Success*. The lines appear at the bottom of the mail;
+- the log file `administrator/logs/task_<id>.log.php`, if *Individual Task Logs* is enabled on the
+  task's Advanced tab.
+
 ## Mail delivery semantics
 
 - An item is marked as notified **only after the mailer accepted the message**. Accepted does not

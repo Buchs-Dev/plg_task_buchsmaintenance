@@ -83,6 +83,8 @@ final class Buchsmaintenance extends CMSPlugin implements SubscriberInterface
 
     private function scan(ExecuteTaskEvent $event): int
     {
+        $this->resetOutput();
+
         $settings = $this->settings($event);
 
         if ($settings === null) {
@@ -96,7 +98,7 @@ final class Buchsmaintenance extends CMSPlugin implements SubscriberInterface
             new NotificationPolicy(),
             $this->renderer($settings),
             $settings,
-            fn (string $message, string $priority) => $this->logTask($message, $priority),
+            fn (string $message, string $priority) => $this->log($message, $priority),
         );
 
         $report = $runner->run(new \DateTimeImmutable('now', new \DateTimeZone('UTC')));
@@ -106,6 +108,8 @@ final class Buchsmaintenance extends CMSPlugin implements SubscriberInterface
 
     private function testMail(ExecuteTaskEvent $event): int
     {
+        $this->resetOutput();
+
         $settings = $this->settings($event);
 
         if ($settings === null) {
@@ -117,14 +121,35 @@ final class Buchsmaintenance extends CMSPlugin implements SubscriberInterface
         try {
             (new JoomlaMailTransport($this->getMailerFactory()))->send($settings->recipients, $message);
         } catch (MailSendException $e) {
-            $this->logTask('Test email failed: ' . UrlSanitizer::scrubText($e->getMessage()), 'error');
+            $this->log('Test email failed: ' . UrlSanitizer::scrubText($e->getMessage()), 'error');
 
             return Status::KNOCKOUT;
         }
 
-        $this->logTask(sprintf('Test email accepted by the mailer for %d recipient(s). Check the inbox to confirm delivery.', \count($settings->recipients)), 'info');
+        $this->log(sprintf('Test email accepted by the mailer for %d recipient(s). Check the inbox to confirm delivery.', \count($settings->recipients)), 'info');
 
         return Status::OK;
+    }
+
+    /**
+     * Write to the task log and also collect the line as task output. Joomla shows that output in the
+     * "Run Task" dialog and in the scheduler's success/failure notification emails ({TASK_OUTPUT}),
+     * so the result can be read without opening log files on the server.
+     */
+    private function log(string $message, string $priority = 'info'): void
+    {
+        $this->logTask($message, $priority);
+
+        $line = strtoupper($priority) . ': ' . $message;
+
+        $this->snapshot['output']      = ltrim(($this->snapshot['output'] ?? '') . "\n" . $line);
+        $this->snapshot['output_body'] = $this->snapshot['output'];
+    }
+
+    private function resetOutput(): void
+    {
+        $this->snapshot['output']      = '';
+        $this->snapshot['output_body'] = '';
     }
 
     private function settings(ExecuteTaskEvent $event): ?Settings
@@ -132,17 +157,17 @@ final class Buchsmaintenance extends CMSPlugin implements SubscriberInterface
         $settings = Settings::fromParams($event->getArgument('params'));
 
         foreach ($settings->invalidRecipients as $invalid) {
-            $this->logTask('Ignoring invalid recipient: ' . UrlSanitizer::scrubText($invalid, 80), 'warning');
+            $this->log('Ignoring invalid recipient: ' . UrlSanitizer::scrubText($invalid, 80), 'warning');
         }
 
         if (!$settings->recipients) {
-            $this->logTask('No valid maintenance recipients configured; nothing was checked or sent.', 'error');
+            $this->log('No valid maintenance recipients configured; nothing was checked or sent.', 'error');
 
             return null;
         }
 
         if ($settings->siteUrl === '' && $this->fallbackSiteUrl() === '') {
-            $this->logTask('No site URL configured (and no live_site in configuration.php); set "Site URL" in the task. Request-derived URLs are never used in email.', 'error');
+            $this->log('No site URL configured (and no live_site in configuration.php); set "Site URL" in the task. Request-derived URLs are never used in email.', 'error');
 
             return null;
         }
