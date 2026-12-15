@@ -11,17 +11,14 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        php: ['8.3', '8.4']
     steps:
       - uses: actions/checkout@v4
 
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php }}
-          extensions: zip, simplexml, mbstring
-          coverage: none
+      # Uses the PHP and Composer preinstalled on the GitHub Ubuntu runner (no third-party setup action).
+      - name: Show PHP version
+        run: |
+          php -v
+          php -m | grep -i -E '^(zip|simplexml|mbstring)$'
 
       - name: Install dev dependencies
         run: composer install --no-interaction --no-progress
@@ -40,7 +37,6 @@ jobs:
           php -r 'exit(simplexml_load_file("updates.xml") === false ? 1 : 0);'
 
       - uses: actions/upload-artifact@v4
-        if: matrix.php == '8.3'
         with:
           name: plg_task_buchsmaintenance
           path: dist/plg_task_buchsmaintenance-*.zip

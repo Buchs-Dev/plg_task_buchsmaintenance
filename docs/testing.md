@@ -10,7 +10,7 @@ Joomla installation**. That is step 3 of the plan, on staging copies.
 
 ## Results at 0.1.0
 
-The suite has 59 tests and 155 assertions and passes on PHP 8.5.13. CI runs it on PHP 8.3 and 8.4.
+The suite has 59 tests and 155 assertions and passes on PHP 8.5.13. CI runs it on the PHP version preinstalled on the GitHub Ubuntu runner (8.3 at the time of writing).
 
 ## Acceptance matrix (spec §12)
 
