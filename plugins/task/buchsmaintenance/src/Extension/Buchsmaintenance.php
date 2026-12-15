@@ -142,7 +142,7 @@ final class Buchsmaintenance extends CMSPlugin implements SubscriberInterface
         }
 
         if ($settings->siteUrl === '' && $this->fallbackSiteUrl() === '') {
-            $this->logTask('No site URL configured and none can be derived (e.g. when run from CLI); set "Site URL" in the task.', 'error');
+            $this->logTask('No site URL configured (and no live_site in configuration.php); set "Site URL" in the task. Request-derived URLs are never used in email.', 'error');
 
             return null;
         }
@@ -183,20 +183,13 @@ final class Buchsmaintenance extends CMSPlugin implements SubscriberInterface
         }
     }
 
+    /**
+     * Only configuration is trusted for links in email. Uri::root() is deliberately not used: under the
+     * lazy scheduler it is derived from the visitor's Host header and could be used to poison links.
+     */
     private function fallbackSiteUrl(): string
     {
-        $liveSite = Settings::normaliseSiteUrl((string) $this->getApplication()->get('live_site'));
-
-        if ($liveSite !== '') {
-            return $liveSite;
-        }
-
-        // Under the CLI scheduler Uri::root() is not the public site URL, so it is not used there.
-        if ($this->getApplication()->isClient('cli')) {
-            return '';
-        }
-
-        return Settings::normaliseSiteUrl(Uri::root());
+        return Settings::normaliseSiteUrl((string) $this->getApplication()->get('live_site'));
     }
 
     /**
