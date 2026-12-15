@@ -29,6 +29,6 @@
 		</schemas>
 	</update>
 	<updateservers>
-		<server type="extension" name="Buchs Maintenance">https://raw.githubusercontent.com/Buchs-Dev/buchs-joomla-maintenance/main/updates.xml</server>
+		<server type="extension" name="Buchs Maintenance">https://raw.githubusercontent.com/Buchs-Dev/plg_task_buchsmaintenance/main/updates.xml</server>
 	</updateservers>
 </extension>

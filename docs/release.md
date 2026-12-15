@@ -14,7 +14,7 @@
    - commits the new version, download URL and SHA-256 to `updates.xml` on `main`.
 
 Sites then see the update under System → Update → Extensions, served by
-`https://raw.githubusercontent.com/Buchs-Dev/buchs-joomla-maintenance/main/updates.xml`.
+`https://raw.githubusercontent.com/Buchs-Dev/plg_task_buchsmaintenance/main/updates.xml`.
 
 ## If the repository is private
 
